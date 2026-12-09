@@ -18,12 +18,22 @@ const app = express();
 
 
 // CORS CONFIGURATION
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://freelance-project-collaboration-pla.vercel.app",
+    "https://freelance-project-collaboration-platform-qvba46x8s-inovex7.vercel.app",
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
 const corsOptions = {
-    origin: [
-        "http://localhost:5173",
-        "https://freelance-project-collaboration-pla.vercel.app"
-    ],
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS: " + origin));
+        }
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     optionsSuccessStatus: 204
 };
@@ -33,36 +43,36 @@ app.use(cors(corsOptions));
 app.use(express.json());
 
 
-// Database
+// DATABASE
 connectDB();
 
 
-// Authentication Routes
+// AUTHENTICATION ROUTES
 app.use("/api/auth", AuthRoutes);
 
-// User Routes
+// USER ROUTES
 app.use("/api/users", UserRoutes);
 
-// Project Routes
+// PROJECT ROUTES
 app.use("/api/projects", ProjectRoutes);
 
-// Application Routes
+// APPLICATION ROUTES
 app.use("/api/applications", ApplicationRoutes);
 
-// Team Routes
+// TEAM ROUTES
 app.use("/api/teams", TeamRoutes);
 
-// Task Routes
+// TASK ROUTES
 app.use("/api/tasks", TaskRoutes);
 
-// Progress Routes
+// PROGRESS ROUTES
 app.use("/api/progress", ProgressRoutes);
 
-// Notification Routes
+// NOTIFICATION ROUTES
 app.use("/api/notifications", NotificationRoutes);
 
 
-// Default Route
+// DEFAULT ROUTE
 app.get("/", (req, res) => {
     res.send("Freelance Project Collaboration API Running Successfully!");
 });
