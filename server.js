@@ -16,9 +16,13 @@ dotenv.config();
 
 const app = express();
 
+
 // CORS CONFIGURATION
 const corsOptions = {
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: [
+        "http://localhost:5173",
+        "https://freelance-project-collaboration-pla.vercel.app"
+    ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
     optionsSuccessStatus: 204
@@ -28,8 +32,10 @@ app.use(cors(corsOptions));
 
 app.use(express.json());
 
+
 // Database
 connectDB();
+
 
 // Authentication Routes
 app.use("/api/auth", AuthRoutes);
@@ -55,10 +61,12 @@ app.use("/api/progress", ProgressRoutes);
 // Notification Routes
 app.use("/api/notifications", NotificationRoutes);
 
+
 // Default Route
 app.get("/", (req, res) => {
     res.send("Freelance Project Collaboration API Running Successfully!");
 });
+
 
 const PORT = process.env.PORT || 5000;
 
